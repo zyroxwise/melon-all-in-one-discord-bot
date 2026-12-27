@@ -4,7 +4,6 @@
 const fs   = require('fs');
 const path = require('path');
 const { REST } = require('discord.js');
-const { spawn } = require('child_process');
 const {
     printLoading,
     printSuccess,
@@ -55,20 +54,6 @@ function deleteAssetsDir() {
     } catch (err) {
         printWarn(`Could not remove tempassets/: ${err.message}`);
     }
-}
-
-function restartProcess() {
-    process.stdout.write(`\n${TAG} ${col.cyan}  ↻ Restarting bot to apply new emoji IDs...${col.reset}\n`);
-    process.stdout.write(`${LINE}\n\n`);
-
-    const child = spawn(process.execPath, [process.argv[1]], {
-        detached: true,
-        stdio:    'inherit',
-        env:      process.env,
-    });
-    child.unref();
-
-    setTimeout(() => process.exit(0), 300);
 }
 
 module.exports = async function runEmojiSync() {
@@ -244,10 +229,9 @@ module.exports = async function runEmojiSync() {
 
     deleteAssetsDir();
 
-    if (updated) {
-        restartProcess();
-        await new Promise(r => setTimeout(r, 2000));
-    }
+    // Update the cached module in place so the bot uses the new IDs without a restart.
+    // Exiting to restart would stop the container on hosts that track the main process.
+    if (updated) Object.assign(require(EMOJIS_PATH), result);
 };
 
 /**

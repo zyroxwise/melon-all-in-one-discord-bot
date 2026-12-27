@@ -144,7 +144,7 @@ On first start, if a `tempassets/` folder is present in the project root contain
 1. Uploads every image to the bot's application emojis via the Discord API
 2. Updates `src/emojis.json` with the new emoji IDs
 3. Deletes the `tempassets/` folder
-4. Restarts once to load the updated IDs
+4. Loads the updated IDs and continues starting up
 
 On all subsequent starts the folder is absent, so the sync is skipped and the bot boots normally. No manual setup is required — the entire process is handled at startup.
 
