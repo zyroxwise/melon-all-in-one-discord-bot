@@ -14,6 +14,12 @@ const runEmojiSync = require('./lib/emojiSync');
 
 printHeader();
 
+const missing = ['DISCORD_TOKEN', 'CLIENT_ID', 'OWNER_ID', 'DATABASE_URL'].filter((name) => !process.env[name]);
+if (missing.length) {
+  printError(`Missing environment variables: ${missing.join(', ')}`);
+  process.exit(1);
+}
+
 const _emitWarning = process.emitWarning;
 process.emitWarning = (warning, ...args) => {
   const msg = typeof warning === 'string' ? warning : warning?.message ?? '';
