@@ -45,7 +45,7 @@ module.exports = {
                     srlimit: 10
                 },
                 headers: {
-                    'User-Agent': 'AeroXBot/1.0'
+                    'User-Agent': 'MelonBot/1.0'
                 },
                 timeout: 8000
             });
@@ -89,7 +89,7 @@ module.exports = {
                         format: 'json'
                     },
                     headers: {
-                        'User-Agent': 'AeroXBot/1.0'
+                        'User-Agent': 'MelonBot/1.0'
                     },
                     timeout: 8000
                 });
@@ -115,7 +115,7 @@ module.exports = {
                         format: 'json'
                     },
                     headers: {
-                        'User-Agent': 'AeroXBot/1.0'
+                        'User-Agent': 'MelonBot/1.0'
                     },
                     timeout: 8000
                 }).catch(() => null);

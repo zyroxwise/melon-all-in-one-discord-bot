@@ -15,8 +15,6 @@ module.exports = {
         activity: '.help | @Melon >3'
     },
 
-    SUPPORT_SERVER: 'https://discord.gg/aerox',
-
     DATABASE_URL: process.env.DATABASE_URL,
 
     SERPAPI: {

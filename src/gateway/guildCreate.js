@@ -8,9 +8,6 @@ const {
     TextDisplayBuilder,
     SeparatorBuilder,
     SeparatorSpacingSize,
-    ActionRowBuilder,
-    ButtonBuilder,
-    ButtonStyle,
     MessageFlags
 } = require('discord.js');
 const config = require('../config');
@@ -38,19 +35,11 @@ module.exports = {
                 )
                 .addTextDisplayComponents(
                     new TextDisplayBuilder().setContent(
-                        `> You can report any issues at my **[Support Server](${config.SUPPORT_SERVER})**.\n> You can use \`/help\` or \`${config.PREFIX}help\` to explore everything I can do!!`
+                        `> You can use \`/help\` or \`${config.PREFIX}help\` to explore everything I can do!!`
                     )
                 )
                 .addSeparatorComponents(
                     new SeparatorBuilder().setSpacing(SeparatorSpacingSize.Small).setDivider(true)
-                )
-                .addActionRowComponents(
-                    new ActionRowBuilder().addComponents(
-                        new ButtonBuilder()
-                            .setLabel('Support Server')
-                            .setStyle(ButtonStyle.Link)
-                            .setURL(config.SUPPORT_SERVER)
-                    )
                 );
 
             await owner.send({

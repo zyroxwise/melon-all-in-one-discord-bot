@@ -71,8 +71,7 @@ function printHeader() {
     `   ${name}`,
     `   ${p.muted('Multipurpose Discord Bot')}`,
     `  ${rule}`,
-    `   ${dot}  ${p.muted(config.SUPPORT_SERVER.replace('https://', ''))}` +
-      `          ${dot}  ${p.muted('Built by itsfizys')}`,
+    `   ${dot}  ${p.muted('Built by itsfizys')}`,
     `  ${rule}`,
     '',
   ];
