@@ -1,5 +1,4 @@
-// © Author: itsfizys
-// https://discord.gg/aerox
+// © Author:MADX 
 
 
 
