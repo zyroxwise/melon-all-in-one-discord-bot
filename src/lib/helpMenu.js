@@ -528,3 +528,4 @@ module.exports = { sendHelp, registry, buildPage };
 /**
  * Project: Melon
  * Author:Madx
+ */
