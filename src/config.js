@@ -4,9 +4,9 @@
 module.exports = {
 
     BOT_NAME: 'Melon',
-    BOT_TOKEN: process.env.DISCORD_TOKEN,
-    CLIENT_ID: process.env.CLIENT_ID,
-    OWNER_ID: process.env.OWNER_ID, // owner-only commands
+    BOT_TOKEN: process.env.DISCORD_TOKEN?.trim(),
+    CLIENT_ID: process.env.CLIENT_ID?.trim(),
+    OWNER_ID: process.env.OWNER_ID?.trim(), // owner-only commands
 
     PREFIX: ',', // default text command prefix
 
