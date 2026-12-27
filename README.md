@@ -167,7 +167,6 @@ All configuration lives in `src/config.js`.
 | `SERPAPI.API_KEY` | SerpAPI key for web search in AI responses |
 | `STATUS.status` | Bot presence: `online`, `idle`, `dnd`, `invisible` |
 | `STATUS.activity` | Bot activity display text |
-| `SUPPORT_SERVER` | Your support server invite link |
 
 The database schema is automatically synced on startup — no manual migrations required.
 

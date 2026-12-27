@@ -15,7 +15,7 @@ const {
 
 module.exports = {
   name: "users",
-  description: "Checks total users of AeroX",
+  description: "Checks total users of the bot",
   aliases: [],
 
   async execute(message, args) {

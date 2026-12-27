@@ -213,8 +213,7 @@ async function createHelpContainer(categoryKey = null, botAvatarURL, userAvatarU
             .addTextDisplayComponents(
                 new TextDisplayBuilder().setContent(
                     `- **Prefix for this server:** \`${guildPrefix}\`\n` +
-                    `- **Set prefix with:** **/setprefix**\n` +
-                    `- **Join [Support Server](${config.SUPPORT_SERVER}) For Help**`
+                    `- **Set prefix with:** **/setprefix**`
                 )
             );
         if (botAvatarURL) {
@@ -381,11 +380,6 @@ module.exports = {
 
         container.addActionRowComponents(selectMenuRow);
         container.addActionRowComponents(extraSelectMenuRow);
-        container
-            .addSeparatorComponents(new SeparatorBuilder().setSpacing(SeparatorSpacingSize.Small).setDivider(true))
-            .addTextDisplayComponents(
-                new TextDisplayBuilder().setContent('-# Powered By AeroX Devs')
-            );
 
         const reply = await interactionOrMessage.reply({
             components: [container],
@@ -419,13 +413,6 @@ module.exports = {
 
             newContainer.addActionRowComponents(newSelectMenu);
             newContainer.addActionRowComponents(newExtraSelectMenu);
-            if (isHome) {
-                newContainer
-                    .addSeparatorComponents(new SeparatorBuilder().setSpacing(SeparatorSpacingSize.Small).setDivider(true))
-                    .addTextDisplayComponents(
-                        new TextDisplayBuilder().setContent('-# Powered By AeroX Devs')
-                    );
-            }
 
             await selectInteraction.update({
                 components: [newContainer],
